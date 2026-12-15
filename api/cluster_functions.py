@@ -19,8 +19,16 @@ def load_linkage_matrix(linkage_matrix_path):
 
 
 def save_linkage_matrix(linkage_matrix_path, sequences):
+    sequence_key = "nuc_trimmed_seq"
+    #is_trimmed = sequences.get(sequence_key)
+    #if not is_trimmed:
+    #    sequence_key = "nuc_seq"
+
+    if sequence_key not in sequences.columns:
+        sequence_key = "nuc_seq"
+
     data_matrix = create_lv_matrix(
-        sequences, list(range(1, len(sequences["nuc_trimmed_seq"][0]) + 1))
+        sequences, list(range(1, len(sequences[sequence_key][0]) + 1))
     )
     linkage_matrix = create_linkage_matrix(data_matrix)
 
@@ -50,8 +58,18 @@ def filtered_linkage_matrix(linkage_matrix, sequences, positions, labels):
 
 
 def create_lv_matrix(sequences, positions=None):
-    seqs = sequences[["mRNA_id", "nuc_trimmed_seq"]].copy()
-    seqs["new_seq"] = [keep(s, positions) for s in seqs["nuc_trimmed_seq"]]
+
+    sequence_key = "nuc_trimmed_seq"
+    #is_trimmed = sequences.get(sequence_key)
+    #if not is_trimmed:
+    #    sequence_key = "nuc_seq"
+
+
+    if sequence_key not in sequences.columns:
+        sequence_key = "nuc_seq"
+
+    seqs = sequences[["mRNA_id", sequence_key]].copy()
+    seqs["new_seq"] = [keep(s, positions) for s in seqs[sequence_key]]
     size = len(sequences["mRNA_id"])
 
     # Create a zero matrix of w x h
