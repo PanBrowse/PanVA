@@ -83,7 +83,7 @@ def create_lv_matrix(sequences, positions=None):
     return matrix
 
 
-def create_linkage_matrix(data_matrix, method='average'):
+def create_linkage_matrix(data_matrix, method='single'):
     # https://towardsdatascience.com/introduction-hierarchical-clustering-d3066c6b560e
     # https://www.cs.rice.edu/~ogilvie/comp571/2018/11/01/neighbor-joining.html
     # https://medium.com/geekculture/phylogenetic-trees-implement-in-python-3f9df96c0c32
@@ -127,11 +127,17 @@ def add_node(node, parent):
 def create_dendrogram(linkage_matrix, labels):
     dendrogram = dict(children=[])
 
+
+    print(linkage_matrix)
     tree = to_tree(linkage_matrix, rd=False)
+    print(tree)
     add_node(tree, dendrogram)
+    for child in dendrogram["children"]:
+        print(child)
 
     label_tree(dendrogram["children"][0], labels)
-
+    for child in dendrogram["children"]:
+        print(child)
     return dendrogram
 
 ######################################
